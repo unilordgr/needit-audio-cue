@@ -1,0 +1,29 @@
+/* Settings pages (property inspectors). Plain HTML, no libraries and nothing from the network: it has to work on a show
+   computer that is offline. The look follows the Stream Deck settings panel it is shown in. */
+:root { color-scheme: dark; }
+* { box-sizing: border-box; }
+html, body { margin: 0; padding: 0; }
+body {
+  padding: 10px 12px 14px;
+  background: transparent; color: #d8d8d8;
+  font: 12px/1.45 -apple-system, "Segoe UI", system-ui, Arial, sans-serif;
+  -webkit-user-select: none; user-select: none;
+}
+.row { display: flex; align-items: center; gap: 10px; margin: 0 0 8px; }
+.row > label { flex: 0 0 96px; text-align: right; color: #9a9a9a; }
+.row > select { flex: 1 1 auto; min-width: 0; }
+select {
+  height: 28px; padding: 0 6px; border: 1px solid #1f1f1f; border-radius: 3px;
+  background: #3d3d3d; color: #e6e6e6; font: inherit;
+}
+select:focus { outline: 1px solid #3cc8f5; outline-offset: 0; }
+.hint { margin: 2px 0 10px 106px; color: #8c8c8c; font-size: 11px; }
+.status {
+  display: flex; gap: 8px; align-items: flex-start; margin: 10px 0 0; padding: 8px 10px;
+  border: 1px solid #1f1f1f; border-radius: 4px; background: #262626; color: #c9c9c9; font-size: 11.5px;
+}
+.status .dot { flex: 0 0 9px; width: 9px; height: 9px; margin-top: 4px; border-radius: 50%; background: #7a7a7a; }
+.status[data-status="online"] .dot { background: #35d07f; }
+.status[data-status="off"] .dot, .status[data-status="busy"] .dot { background: #ffbf3c; }
+.status[data-status="offline"] .dot, .status[data-status="unauthorized"] .dot, .status[data-status="no-app"] .dot { background: #ff5566; }
+p.about { margin: 0 0 8px; color: #9a9a9a; font-size: 11.5px; }

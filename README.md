@@ -24,6 +24,7 @@ A professional live performance audio cue manager. Load sounds onto pads, build 
 | **macOS** Apple Silicon | M1 / M2 / M3 / M4 | [![macOS ARM](https://img.shields.io/badge/Download-arm64%20.dmg-000000?style=for-the-badge&logo=apple&logoColor=white)](https://github.com/unilordgr/needit-audio-cue/releases/latest/download/Needit-Audio-Cue-arm64.dmg) |
 | **macOS** Intel | x64 | [![macOS Intel](https://img.shields.io/badge/Download-x64%20.dmg-000000?style=for-the-badge&logo=apple&logoColor=white)](https://github.com/unilordgr/needit-audio-cue/releases/latest/download/Needit-Audio-Cue-x64.dmg) |
 | **iPad / Browser** | Safari · Chrome · Edge | [![iPad](https://img.shields.io/badge/Download-HTML%20file-00d4ff?style=for-the-badge&logo=safari&logoColor=white)](https://github.com/unilordgr/needit-audio-cue/releases/latest/download/Needit-Audio-Cue-iPad-Web.html) |
+| **Stream Deck plugin** | Stream Deck app 7.1+ · Windows & Mac | [![Stream Deck](https://img.shields.io/badge/Download-Stream%20Deck%20plugin-4b5cff?style=for-the-badge&logo=elgato&logoColor=white)](https://github.com/unilordgr/needit-audio-cue/releases/latest/download/com.needitcreative.audiocue.streamDeckPlugin) |
 
 > All releases: [github.com/unilordgr/needit-audio-cue/releases](https://github.com/unilordgr/needit-audio-cue/releases)
 
@@ -114,7 +115,8 @@ Click **More info** → **Run anyway**.
 - **Missing-audio protection** — a cue whose file is missing is skipped with a warning instead of cutting the sound that is playing
 
 ### Remote control & MIDI
-- **Stream Deck, Bitfocus Companion and scripts** — an opt-in, token-protected local API (off by default; playback commands only). See [docs/REMOTE.md](docs/REMOTE.md)
+- **Stream Deck plugin** — keys that show each pad's name and colour, light up while it plays and count down; NEXT CUE with the name of the next cue, PLAY / STOP CUE, STOP ALL, and the master volume on a key or a dial. No set-up: see [Stream Deck](#stream-deck)
+- **Bitfocus Companion and scripts** — an opt-in, token-protected local API (off by default; playback commands only). See [docs/REMOTE.md](docs/REMOTE.md)
 - **Phone / tablet remote** — a page served by the desktop app to devices on your network (a separate opt-in tick box)
 - **MIDI controllers** — *Learn* any note / pad / button and map it to a pad, STOP ALL or the cue stack (Chrome, Edge and the desktop app)
 
@@ -197,6 +199,28 @@ Use the hosted web app at **https://unilordgr.github.io/needit-audio-cue/**, or 
 
 On iPad: open it in Safari, tap **Share → Add to Home Screen** to install it as a standalone app.
 
+### Stream Deck
+
+A plugin for the Elgato Stream Deck app turns keys into the pads and the cue list of the desktop app. It needs the **Stream Deck app 7.1 or newer** (Windows or Mac) and Needit Audio Cue on the **same computer**.
+
+1. In Needit Audio Cue open **⚙ Settings → Remote control** and tick **Enable remote control**. That is the only set-up: no port or token to copy.
+2. Download [`com.needitcreative.audiocue.streamDeckPlugin`](https://github.com/unilordgr/needit-audio-cue/releases/latest/download/com.needitcreative.audiocue.streamDeckPlugin) and double-click it. Stream Deck asks whether to install it.
+3. In the Stream Deck app the actions are listed under **Needit Audio Cue**. Drag them onto keys.
+
+| Action | On the key | Press |
+|---|---|---|
+| **Pad** | The pad's name and colour; lit while it plays, with the time left; amber when paused or fading out | Play / stop, like a click on the pad (or *Stop only*) |
+| **Next Cue** | `NEXT 2` and the name of the cue that comes next | The GO button — the same as SPACE |
+| **Play / Stop Cue** | `PLAY 1` / `STOP 1` and the selected cue | The app's PLAY CUE / STOP CUE button |
+| **Stop All** | How many sounds are playing | Stops everything — instantly (default) or following STOP FADE |
+| **Master Volume** | The master volume | A key steps it up or down; on Stream Deck + a dial turns it |
+
+A **Pad** key is *automatic* by default: it shows the pad that sits at the same place on screen as the key does on the deck (left to right, top to bottom), so a row of Pad keys is your first row of pads. In the key's settings you can pick one pad instead; the key then stays with that sound even if you move the pad in the app.
+
+When something is missing the keys say so — `REMOTE OFF` (tick the box in Settings), `APP CLOSED` (open the app), `NO APP` — and they come back by themselves when it is fixed. A key that could not do what you pressed shows Stream Deck's alert triangle. The plugin can only start and stop sounds and set the master volume; it cannot edit, load, save or delete anything, and it talks to nothing but the app on this computer.
+
+> The plugin is new. It is tested against a simulated Stream Deck and the real desktop app, but **not yet on real Stream Deck hardware by its author** — if a key looks or behaves wrong on your device, please [open an issue](https://github.com/unilordgr/needit-audio-cue/issues). Bitfocus Companion and other tools can use the same interface: see [docs/REMOTE.md](docs/REMOTE.md).
+
 ---
 
 ## Saving Projects
@@ -276,6 +300,17 @@ Without the Electron binary or a display, `tests/electron.test.js` says SKIP and
 | `tests/repo.test.js` | Consistency checks: licence, manifest and icons, packaging list, CSP, one donate URL everywhere |
 
 The same suite runs on every pull request via GitHub Actions (`.github/workflows/test.yml`).
+
+The **Stream Deck plugin** lives in `streamdeck-plugin/` with its own dependencies (Elgato's SDK and CLI) and its own tests, which run the built plugin the way Stream Deck runs it — against the app's real remote-control server and the real Electron app:
+
+```bash
+cd streamdeck-plugin
+npm ci
+xvfb-run -a npm test           # builds, then runs test/*.test.js (xvfb-run only on a headless Linux box)
+npm run pack                   # validates with Elgato's CLI and writes dist/com.needitcreative.audiocue.streamDeckPlugin
+```
+
+See [streamdeck-plugin/README.md](streamdeck-plugin/README.md).
 
 ---
 

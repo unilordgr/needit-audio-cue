@@ -23,6 +23,7 @@ You'll get an answer as soon as I can, and a fix is released before the details 
 - The opt-in remote control server (`remote.js`, `remote.html`): authentication, cross-site / DNS-rebinding attacks, denial of service by a device on the same network, anything beyond the playback-only command set
 - The desktop app's IPC surface (`main.js`, `preload.js`): reading or writing files outside the intended allow-list, opening URLs, permissions. That includes **Export with audio**, which may only copy audio files (the same rule as playing them) and only into the folder chosen in the system dialog
 - The updater (`main.js`): anything that lets a download be replaced or an unintended file be installed
+- The Stream Deck plugin (`streamdeck-plugin/`): the access token leaving the plugin (to Stream Deck, to a log, to anything other than the app on `127.0.0.1`), the plugin reaching any other host, or show content (pad names, colours, notes) being run or injected in its key images or settings pages
 
 ## Known limits (not treated as vulnerabilities)
 

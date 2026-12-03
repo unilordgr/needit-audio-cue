@@ -1,3 +1,7 @@
 node_modules/
 dist/
 .DS_Store
+
+# Stream Deck plugin: the bundled code is built, logs are written when it runs
+streamdeck-plugin/*.sdPlugin/bin/
+streamdeck-plugin/*.sdPlugin/logs/

@@ -11,7 +11,8 @@ Turn it on in **⚙ Settings → Remote control**.
 2. **Phone or tablet?** Also tick *Allow phones, tablets and other devices on my network*, then open one of the links
    shown (`http://<your-ip>:28491/remote#…`) on the phone. The link contains the secret token — the page hides it from
    the address bar. Use a private show network: the connection is plain HTTP.
-3. **Stream Deck / Companion / scripts?** Send the token in an `Authorization` header — see below.
+3. **Stream Deck?** Install the plugin — see [Stream Deck](#stream-deck). It needs nothing but step 1.
+4. **Companion / scripts?** Send the token in an `Authorization` header — see below.
 
 ## Security model
 
@@ -85,11 +86,18 @@ await fetch('http://127.0.0.1:28491/command', {
 
 ## Stream Deck
 
-Any Stream Deck plugin or tool that can send an HTTP `POST` with headers works, for example
-**Bitfocus Companion** (*Generic: HTTP Requests* → *POST*, URL `http://127.0.0.1:28491/command`, header
-`Authorization: Bearer <token>`, header `Content-Type: application/json`, body `{"type":"pad_toggle","id":0}`), or an
-"API request" / "web request" Stream Deck plugin. Read `/state` (or `/events`) to colour a key by whether its pad is
-playing. A dedicated plugin can read the port and token from the settings file (`remote.json`).
+**The plugin.** Download [`com.needitcreative.audiocue.streamDeckPlugin`](https://github.com/unilordgr/needit-audio-cue/releases/latest/download/com.needitcreative.audiocue.streamDeckPlugin), double-click it, and drag the *Needit Audio Cue* actions onto keys: **Pad**
+(name, colour, lit while playing, time left), **Next Cue**, **Play / Stop Cue**, **Stop All** and **Master Volume** (a key, or
+a dial on Stream Deck +). It needs the Stream Deck app 7.1 or newer and the desktop app on the same computer, with
+*Enable remote control* ticked. Nothing else is set up: the plugin reads the port and the token from the app's settings file
+(`remote.json`, see above), follows `/events`, and posts to `/command`. The token is never shown, logged or sent anywhere but
+to the app on `127.0.0.1`. Source and tests: [`streamdeck-plugin/`](../streamdeck-plugin/).
+
+**Other tools.** Anything that can send an HTTP `POST` with headers works too, for example **Bitfocus Companion**
+(*Generic: HTTP Requests* → *POST*, URL `http://127.0.0.1:28491/command`, header `Authorization: Bearer <token>`, header
+`Content-Type: application/json`, body `{"type":"pad_toggle","id":0}`). Read `/state` (or `/events`) to colour a key by
+whether its pad is playing. Note that a tool which runs inside a web view sends an `Origin` header and is refused (see the
+security model); it has to make the request from a native program or from Node.
 
 ## Troubleshooting
 

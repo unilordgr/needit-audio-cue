@@ -27,7 +27,9 @@ npm test                # everything
 xvfb-run -a npm test    # on a headless Linux box (the real-app test needs a display)
 ```
 
-Every pull request runs the full suite in GitHub Actions, including the real Electron app and the packaged Linux build. A change should come with a test that **fails without it**. Look at how `tests/hardening.test.js` does it: reproduce the bug on the old code, then fix it.
+The Stream Deck plugin (`streamdeck-plugin/`) has its own dependencies and tests: `cd streamdeck-plugin && npm ci && xvfb-run -a npm test` (see its README).
+
+Every pull request runs the full suite in GitHub Actions, including the real Electron app, the packaged Linux build, and the plugin and its installer. A change should come with a test that **fails without it**. Look at how `tests/hardening.test.js` does it: reproduce the bug on the old code, then fix it.
 
 ## House rules
 

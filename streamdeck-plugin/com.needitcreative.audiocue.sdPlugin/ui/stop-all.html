@@ -1,0 +1,18 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<link rel="stylesheet" href="pi.css">
+<script src="pi.js"></script>
+</head>
+<body>
+<div class="row">
+  <label for="mode">Stop</label>
+  <select id="mode" data-setting="mode" data-default="cut">
+    <option value="cut">Instantly — the panic button (like Esc)</option>
+    <option value="fade">Like the app's STOP ALL button (follows STOP FADE)</option>
+  </select>
+</div>
+<div class="status" id="status" data-status=""><span class="dot"></span><span class="text">Looking for Needit Audio Cue…</span></div>
+</body>
+</html>
