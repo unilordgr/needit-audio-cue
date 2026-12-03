@@ -1,0 +1,29 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<link rel="stylesheet" href="pi.css">
+<script src="pi.js"></script>
+</head>
+<body>
+<div class="row">
+  <label for="step">Step</label>
+  <select id="step" data-setting="step" data-type="int" data-default="">
+    <option value="">Default (2 % per dial click, 5 % per key press)</option>
+    <option value="1">1 %</option>
+    <option value="2">2 %</option>
+    <option value="5">5 %</option>
+    <option value="10">10 %</option>
+  </select>
+</div>
+<div class="row">
+  <label for="direction">Key press</label>
+  <select id="direction" data-setting="direction" data-default="up">
+    <option value="up">Volume up</option>
+    <option value="down">Volume down</option>
+  </select>
+</div>
+<p class="hint">On a dial, turning changes the volume and the key-press choice is not used.</p>
+<div class="status" id="status" data-status=""><span class="dot"></span><span class="text">Looking for Needit Audio Cue…</span></div>
+</body>
+</html>

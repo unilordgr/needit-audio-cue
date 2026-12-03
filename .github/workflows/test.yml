@@ -52,3 +52,20 @@ jobs:
         run: |
           npx electron-builder --linux --dir --publish never
           KCUE_APP_BIN=dist/linux-unpacked/needit-audio-cue xvfb-run -a node tests/electron.test.js
+
+      # The Stream Deck plugin has its own dependencies (Elgato's SDK and CLI). Its tests run the built plugin the way Stream
+      # Deck runs it, against the app's real remote-control server and the real Electron app.
+      - name: Stream Deck plugin — install, validate with Elgato's CLI, test
+        working-directory: streamdeck-plugin
+        run: |
+          npm ci --ignore-scripts
+          npm run validate
+          xvfb-run -a npm test
+
+      # …and then the installer users download is packed, unpacked again, and its contents are put through the same test.
+      - name: Stream Deck plugin — pack the installer and test what is inside it
+        working-directory: streamdeck-plugin
+        run: |
+          npm run pack
+          mkdir -p "$RUNNER_TEMP/sd" && unzip -q dist/com.needitcreative.audiocue.streamDeckPlugin -d "$RUNNER_TEMP/sd"
+          NEEDIT_PLUGIN_DIR="$RUNNER_TEMP/sd/com.needitcreative.audiocue.sdPlugin" node test/plugin.test.js

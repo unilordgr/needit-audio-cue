@@ -1,5 +1,11 @@
 ### Needit Audio Cue: layers, cue notes, a status bar, a compact view and more (v1.6.0)
 
+**Stream Deck plugin** *(added December 2026 — the app itself is unchanged)*
+- A plugin for the Elgato Stream Deck app (7.1 or newer, Windows and Mac): download `com.needitcreative.audiocue.streamDeckPlugin`, double-click it, and tick **Enable remote control** in the app's Settings. No port or token to copy
+- **Pad** keys show each pad's name and colour, light up while it plays and count down; **Next Cue** names the cue that comes next; **Play / Stop Cue**, **Stop All** (instant, or following STOP FADE) and **Master Volume** (a key, or a dial on Stream Deck +)
+- The keys say what is wrong when the app is closed or remote control is off, and reconnect by themselves. Playback only, and nothing leaves this computer
+- New and **not yet tried on real Stream Deck hardware by its author** — tested against a simulated Stream Deck, the app's real remote server and the real desktop app. Please report anything that looks wrong on your device
+
 **New name**
 - The app is now called **Needit Audio Cue** (it was Kostudio Audio Cue). Same app, same `.cuepro` shows, new icon. Your settings (output device, MIDI map, language, the remote-control link) are carried over the first time it starts
 - **New addresses:** the project is now at `github.com/unilordgr/needit-audio-cue`. Old links, downloads and the update check of installed apps are redirected. The hosted web app moved to `https://unilordgr.github.io/needit-audio-cue/`; its old address no longer works — open the new one and add it to the iPad Home Screen again (shows saved inside an old Home Screen icon stay with that icon: export them first)
@@ -38,7 +44,7 @@
 - Shows from older versions open exactly as before
 - A show saved by 1.6 opens in 1.5 with LAYER pads as normal pads, cue notes / follow settings / stop cues ignored (a stop cue becomes a normal cue — check them), volume above 100 % as 100 %, and audio that lives in the project's own folder asking for **Browse for Folder…** once
 
-- 503 automated checks, including the real desktop app (from source and packaged). New: LAYER pads, the cue follow engine, stop cues, the status bar, the column layout (also with a wider system font), volume boost (measured in the real app), the close question, export and the settings carry-over — the new behaviour is mutation-checked
+- 503 automated checks, including the real desktop app (from source and packaged), plus 104 for the Stream Deck plugin (run the way Stream Deck runs it, also from the unpacked installer). New: LAYER pads, the cue follow engine, stop cues, the status bar, the column layout (also with a wider system font), volume boost (measured in the real app), the close question, export and the settings carry-over — the new behaviour is mutation-checked
 
 ---
 

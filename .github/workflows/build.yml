@@ -112,6 +112,20 @@ jobs:
       - name: Copy iPad web app to release files
         run: cp index.html "release-files/Needit-Audio-Cue-iPad-Web.html"
 
+      - name: Setup Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+
+      # The Stream Deck plugin installer. Elgato's CLI validates the plugin before it packs it; the Tests workflow runs the
+      # plugin's tests on the same commit.
+      - name: Build the Stream Deck plugin installer
+        working-directory: streamdeck-plugin
+        run: |
+          npm ci --ignore-scripts
+          npm run pack
+          cp dist/com.needitcreative.audiocue.streamDeckPlugin ../release-files/
+
       - name: Write release notes
         run: |
           TAG="v${{ steps.version.outputs.version }}"
@@ -125,6 +139,7 @@ jobs:
             echo "- **Windows:** download the .exe — portable, no install required."
             echo "- **Mac:** download the .dmg for your chip, drag the app to Applications, then run \`xattr -cr \"/Applications/Needit Audio Cue.app\"\` once in Terminal (the app is unsigned)."
             echo "- **iPad / Browser:** download \`Needit-Audio-Cue-iPad-Web.html\`, open it in Safari and Add to Home Screen — or use the GitHub Pages site."
+            echo "- **Stream Deck:** download \`com.needitcreative.audiocue.streamDeckPlugin\` and double-click it (Stream Deck app 7.1 or newer), then tick *Enable remote control* in the app's Settings."
           } > /tmp/release-notes.md
 
       - name: Publish versioned release

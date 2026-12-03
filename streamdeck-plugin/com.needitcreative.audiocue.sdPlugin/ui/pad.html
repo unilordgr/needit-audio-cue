@@ -1,0 +1,47 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<link rel="stylesheet" href="pi.css">
+<script src="pi.js"></script>
+</head>
+<body>
+<div class="row">
+  <label for="pad">Pad</label>
+  <select id="pad" data-setting="pad" data-type="int" data-default="auto">
+    <option value="auto">Automatic — same place as this key</option>
+  </select>
+</div>
+<p class="hint">Automatic shows the pad that sits where this key sits, counting left to right, top to bottom. Pick a pad to keep the key on that sound even if you move it in the app.</p>
+<div class="row">
+  <label for="press">When pressed</label>
+  <select id="press" data-setting="press" data-default="toggle">
+    <option value="toggle">Play / stop (like clicking the pad)</option>
+    <option value="stop">Stop only</option>
+  </select>
+</div>
+<div class="status" id="status" data-status=""><span class="dot"></span><span class="text">Looking for Needit Audio Cue…</span></div>
+<script>
+  // The pad list comes from the app, through the plugin. Names are set as text, never as markup.
+  NeeditPI.onStatus(msg => {
+    const select = document.getElementById('pad');
+    const chosen = NeeditPI.settings.pad;
+    while (select.options.length > 1) select.remove(1);
+    const pads = Array.isArray(msg.pads) ? msg.pads : [];
+    for (const p of pads) {
+      const o = document.createElement('option');
+      o.value = String(p.id);
+      o.textContent = (p.pos + 1) + '. ' + (p.name || 'Pad ' + (p.pos + 1)) + (p.loaded ? '' : ' (empty)');
+      select.add(o);
+    }
+    // a key that is set to a pad the app does not list right now keeps its choice
+    if (Number.isInteger(chosen) && !pads.some(p => p.id === chosen)) {
+      const o = document.createElement('option');
+      o.value = String(chosen);
+      o.textContent = 'Pad with id ' + chosen + ' (not in this show)';
+      select.add(o);
+    }
+  });
+</script>
+</body>
+</html>

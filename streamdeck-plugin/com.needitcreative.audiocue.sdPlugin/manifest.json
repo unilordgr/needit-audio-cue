@@ -1,0 +1,130 @@
+{
+	"$schema": "https://schemas.elgato.com/streamdeck/plugins/manifest.json",
+	"UUID": "com.needitcreative.audiocue",
+	"Name": "Needit Audio Cue",
+	"Version": "1.0.0.0",
+	"Author": "needitcreative.com",
+	"Description": "Run a show from your Stream Deck. Keys show the pads and the cue list of the Needit Audio Cue desktop app — names, colours, what is playing and how long is left — and start and stop them. Playback only: nothing in the show can be edited or deleted from here.",
+	"URL": "https://github.com/unilordgr/needit-audio-cue",
+	"SupportURL": "https://github.com/unilordgr/needit-audio-cue/issues",
+	"Category": "Needit Audio Cue",
+	"CategoryIcon": "imgs/plugin/category",
+	"Icon": "imgs/plugin/icon",
+	"CodePath": "bin/plugin.js",
+	"PropertyInspectorPath": "ui/status.html",
+	"SDKVersion": 3,
+	"Software": {
+		"MinimumVersion": "7.1"
+	},
+	"OS": [
+		{
+			"Platform": "mac",
+			"MinimumVersion": "12"
+		},
+		{
+			"Platform": "windows",
+			"MinimumVersion": "10"
+		}
+	],
+	"Nodejs": {
+		"Version": "24"
+	},
+	"Actions": [
+		{
+			"Name": "Pad",
+			"UUID": "com.needitcreative.audiocue.pad",
+			"Icon": "imgs/actions/pad/icon",
+			"Tooltip": "One sound. Shows the pad's name and colour, lights up while it plays and counts down. Press to play or stop.",
+			"PropertyInspectorPath": "ui/pad.html",
+			"Controllers": [
+				"Keypad"
+			],
+			"States": [
+				{
+					"Image": "imgs/actions/pad/key",
+					"TitleAlignment": "middle",
+					"FontSize": 9,
+					"FontStyle": "Bold"
+				}
+			]
+		},
+		{
+			"Name": "Next Cue",
+			"UUID": "com.needitcreative.audiocue.next-cue",
+			"Icon": "imgs/actions/next-cue/icon",
+			"Tooltip": "The GO button: runs the next cue in the cue list (the same as SPACE in the app) and shows which cue that is.",
+			"Controllers": [
+				"Keypad"
+			],
+			"States": [
+				{
+					"Image": "imgs/actions/next-cue/key",
+					"TitleAlignment": "bottom",
+					"FontSize": 9,
+					"FontStyle": "Bold"
+				}
+			]
+		},
+		{
+			"Name": "Play / Stop Cue",
+			"UUID": "com.needitcreative.audiocue.play-cue",
+			"Icon": "imgs/actions/play-cue/icon",
+			"Tooltip": "Plays the selected cue, or stops it while it is playing (the app's PLAY CUE / STOP CUE button).",
+			"Controllers": [
+				"Keypad"
+			],
+			"States": [
+				{
+					"Image": "imgs/actions/play-cue/key",
+					"TitleAlignment": "bottom",
+					"FontSize": 9,
+					"FontStyle": "Bold"
+				}
+			]
+		},
+		{
+			"Name": "Stop All",
+			"UUID": "com.needitcreative.audiocue.stop-all",
+			"Icon": "imgs/actions/stop-all/icon",
+			"Tooltip": "Stops every sound. Instant by default (the panic button); it can follow the app's STOP FADE setting instead.",
+			"PropertyInspectorPath": "ui/stop-all.html",
+			"Controllers": [
+				"Keypad"
+			],
+			"States": [
+				{
+					"Image": "imgs/actions/stop-all/key",
+					"TitleAlignment": "bottom",
+					"FontSize": 9,
+					"FontStyle": "Bold"
+				}
+			]
+		},
+		{
+			"Name": "Master Volume",
+			"UUID": "com.needitcreative.audiocue.master-volume",
+			"Icon": "imgs/actions/master-volume/icon",
+			"Tooltip": "The app's master volume: a dial on Stream Deck +, or a key that steps it up or down.",
+			"PropertyInspectorPath": "ui/master-volume.html",
+			"Controllers": [
+				"Keypad",
+				"Encoder"
+			],
+			"Encoder": {
+				"Icon": "imgs/actions/master-volume/encoder",
+				"layout": "$B1",
+				"TriggerDescription": {
+					"Rotate": "Master volume"
+				}
+			},
+			"States": [
+				{
+					"Image": "imgs/actions/master-volume/key",
+					"TitleAlignment": "bottom",
+					"FontSize": 9,
+					"FontStyle": "Bold"
+				}
+			]
+		}
+	]
+}
